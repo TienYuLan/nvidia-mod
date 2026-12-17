@@ -1,0 +1,27 @@
+From 023832b81d114735277e94a261a79eb20dfe2ee1 Mon Sep 17 00:00:00 2001
+From: Tien-Yu Lan <84008945+TienYuLan@users.noreply.github.com>
+Date: Tue, 7 May 2024 19:11:13 +0800
+Subject: [PATCH] Add 5 EXTRA_CFLAGS that can pass nvidia conftest.
+
+---
+ kernel-open/Kbuild | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/kernel-open/Kbuild b/kernel-open/Kbuild
+index f90eeda1a..db36309d1 100644
+--- a/kernel-open/Kbuild
++++ b/kernel-open/Kbuild
+@@ -73,6 +73,11 @@ EXTRA_CFLAGS += -I$(src)
+ EXTRA_CFLAGS += -Wall $(DEFINES) $(INCLUDES) -Wno-cast-qual -Wno-format-extra-args
+ EXTRA_CFLAGS += -D__KERNEL__ -DMODULE -DNVRM
+ EXTRA_CFLAGS += -DNV_VERSION_STRING=\"550.76\"
++EXTRA_CFLAGS += -I/$(KERNEL_SOURCES)/../kernel-source/include
++EXTRA_CFLAGS += -I/$(KERNEL_SOURCES)/../kernel-source/include/uapi
++EXTRA_CFLAGS += -I/$(KERNEL_SOURCES)/../kernel-source/include/xen
++EXTRA_CFLAGS += -I/$(KERNEL_SOURCES)/../kernel-source/arch/x86/include
++EXTRA_CFLAGS += -I/$(KERNEL_SOURCES)/../kernel-source/arch/x86/include/uapi
+ 
+ ifneq ($(SYSSRCHOST1X),)
+  EXTRA_CFLAGS += -I$(SYSSRCHOST1X)
+-- 
+2.25.1
